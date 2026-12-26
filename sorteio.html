@@ -66,5 +66,29 @@ style="border:none;border-radius:12px;">
 
 <script src="app.js"></script>
 
+<script>
+(function(){
+  function onMsg(e){
+    if(e.origin!=='https://spinthewheel.io')return;
+    var d=e.data;
+    if(!d||d.type!=='stw-embed-height'||
+       typeof d.height!=='number'||
+       !isFinite(d.height)||d.height<=0)return;
+
+    var f=document.querySelectorAll('iframe[data-stw-share-embed]');
+
+    for(var i=0;i<f.length;i++){
+      if(f[i].contentWindow===e.source){
+        f[i].style.height=Math.ceil(d.height)+'px';
+      }
+    }
+  }
+
+  window.addEventListener('message',onMsg,false);
+})();
+</script>
+</body>
+</html>
+
 </body>
 </html>
